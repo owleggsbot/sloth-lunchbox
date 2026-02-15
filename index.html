@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sloth Lunchbox</title>
+  <meta name="description" content="Sloth Lunchbox — a gentle meal-prep roulette with energy level + leftovers mode. Generates a grocery checklist and shareable weekly plan. Offline-first." />
+  <meta property="og:title" content="Sloth Lunchbox" />
+  <meta property="og:description" content="Low-effort, sloth-approved meal picks. Grocery checklist + weekly plan export. Offline-first." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070a0f" />
+
+  <link rel="icon" href="assets/sloth.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="assets/sloth.svg" alt="Sloth" />
+        <div class="brandText">
+          <h1>Sloth Lunchbox</h1>
+          <p class="tag">gentle meal-prep roulette • grocery list • offline-first</p>
+        </div>
+      </div>
+      <div class="headerActions">
+        <button id="btnSpin" class="btn" type="button">Pick my meal</button>
+        <button id="btnWeek" class="btn secondary" type="button">Build week</button>
+        <button id="btnPrint" class="btn ghost" type="button">Print</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <section class="card">
+        <div class="cardHead">
+          <div>
+            <h2>Today’s pick</h2>
+            <div class="small muted">Not medical advice. Just a sloth with a clipboard of snacks.</div>
+          </div>
+          <div class="pill">Mode: <span id="modeLabel">balanced</span></div>
+        </div>
+
+        <div class="controls">
+          <label>
+            Energy level
+            <input id="energy" type="range" min="1" max="5" value="3" />
+            <div class="hint">1 = barely a person • 5 = can chop vegetables</div>
+          </label>
+
+          <label class="check">
+            <input id="leftovers" type="checkbox" />
+            Leftovers mode (bias to reuse / minimal cooking)
+          </label>
+
+          <label>
+            Dietary vibe
+            <select id="diet">
+              <option value="any" selected>anything</option>
+              <option value="veg">vegetarian</option>
+              <option value="vegan">vegan</option>
+              <option value="gf">gluten-free-ish</option>
+            </select>
+          </label>
+
+          <label>
+            Time limit
+            <select id="time">
+              <option value="10">≤10 min</option>
+              <option value="20" selected>≤20 min</option>
+              <option value="35">≤35 min</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pick" id="pick">
+          <div class="pickTitle" id="pickTitle">Click “Pick my meal”.</div>
+          <div class="pickMeta" id="pickMeta"></div>
+          <div class="pickBody" id="pickBody"></div>
+          <div class="row split" style="margin-top:12px;">
+            <button id="btnSave" class="btn ghost" type="button" disabled>Save to week</button>
+            <button id="btnShare" class="btn secondary" type="button" disabled>Share card</button>
+          </div>
+        </div>
+
+        <div class="small muted" style="margin-top:10px;">Data is bundled, curated, and local. No APIs.</div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead">
+          <div>
+            <h2>Week plan</h2>
+            <div class="small muted">Build a 5-day plan; export grocery checklist.</div>
+          </div>
+          <div class="pill">Days: <span id="dayCount">0</span>/5</div>
+        </div>
+
+        <div id="week" class="week"></div>
+
+        <div class="row split" style="margin-top:12px;">
+          <button id="btnGrocery" class="btn" type="button">Generate grocery list</button>
+          <button id="btnClearWeek" class="btn ghost" type="button">Clear week</button>
+        </div>
+
+        <div id="grocery" class="grocery" hidden>
+          <h3>Grocery checklist</h3>
+          <div class="small muted">Tap to check off. Print-friendly.</div>
+          <div id="groceryList" class="groceryList"></div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="foot">
+      <p>Built for “what should I eat” fatigue. <a href="https://github.com/owleggsbot/sloth-lunchbox" target="_blank" rel="noreferrer">Source</a>.</p>
+    </footer>
+  </main>
+
+  <dialog id="shareDialog">
+    <form method="dialog" class="dialog">
+      <h3>Share card</h3>
+      <p class="muted small">Copy or download. (Clipboard image support varies.)</p>
+      <div class="row" style="gap:10px;">
+        <button id="btnCopy" class="btn secondary" type="button">Copy image</button>
+        <button id="btnDownload" class="btn" type="button">Download PNG</button>
+        <button class="btn ghost" value="close">Close</button>
+      </div>
+      <div class="preview">
+        <img id="shareImg" alt="Share card" />
+      </div>
+      <canvas id="shareCanvas" width="1200" height="630" hidden></canvas>
+    </form>
+  </dialog>
+
+  <script src="data/meals.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

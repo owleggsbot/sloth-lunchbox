@@ -1,0 +1,12 @@
+{
+  "name": "Sloth Lunchbox",
+  "short_name": "Lunchbox",
+  "description": "Gentle meal-prep roulette with grocery checklist. Offline-first.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#070a0f",
+  "theme_color": "#070a0f",
+  "icons": [
+    {"src": "assets/sloth.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
